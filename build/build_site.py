@@ -96,6 +96,8 @@ def paper_html(p):
     more = []
     if preprint:
         more.append(link(f"https://doi.org/{doi}", "Preprint"))
+    elif doi:
+        more.append(link(f"https://doi.org/{doi}", "Article"))
     if pmid:
         more.append(link(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", "PubMed"))
     if pmcid:
@@ -204,14 +206,15 @@ nav a[aria-current]{text-decoration-color:currentColor}
 .papers li{max-width:44em;margin-bottom:1.35em}
 .papers p{margin:0}
 .papers .title{font-weight:600;line-height:1.4}
-.papers .title a{text-decoration-color:#ccd1d7}
+.papers .title a{text-decoration-color:transparent}
 .papers .title a:hover{text-decoration-color:currentColor}
-.papers p + p{font-size:1.0625rem}
+.papers p + p{font-size:1.0625rem;color:#525a63}
+.papers b{color:#2b2f33}
 .more a{margin-left:.5em}
 #abstracts h3{margin:1.7em 0 .6em}
 #abstracts h2 + h3{margin-top:0}
 .short li{max-width:44em;margin-bottom:.7em;line-height:1.45}
-.short a{text-decoration-color:#ccd1d7}
+.short a{text-decoration-color:#a3aab2}
 .short a:hover{text-decoration-color:currentColor}
 
 .entry{display:grid;grid-template-columns:10.5em minmax(0,1fr);align-items:baseline;margin-bottom:1.6em}
