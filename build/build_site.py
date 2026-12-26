@@ -596,13 +596,18 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
   .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .seg button{justify-content:center;white-space:normal;text-align:center}
   .search{max-width:none;flex-basis:100%}
+  .search input{font-size:1rem} /* under 16px, iPhones zoom the page on focus */
+  .meta .journal{flex-basis:100%}
+  .meta .journal + span:not(.badge)::before{content:none}
   .skills,.mentees,.langs{grid-template-columns:1fr}
   .contact li{grid-template-columns:1fr;gap:2px}
   .entry-head,.awards li{flex-direction:column;gap:2px}
   .dates{white-space:normal}
 }
 @media (max-width: 560px){
-  .tiles{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr;gap:10px}
+  .tile{padding:16px 18px 14px;gap:4px}
+  .tile-desc{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
