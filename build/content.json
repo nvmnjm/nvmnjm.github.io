@@ -58,7 +58,8 @@
       "bullets": [
         "Run retrospective studies in TriNetX, the National Inpatient Sample, and CDC WONDER, mostly on cardiovascular and metabolic disease.",
         "Plan the analysis, run the statistics, and help write the paper.",
-        "Handle journal submission and replies to reviewers."
+        "Handle journal submission and replies to reviewers.",
+        "Work with co-authors at Jersey Shore University Medical Center, Duke University, West Virginia University, Charleston Area Medical Center, Geisinger Medical Center, and the University of Texas Medical Branch, and in Pakistan at Dow University of Health Sciences, Rawalpindi Medical University, and Lahore General Hospital."
       ]
     },
     {
@@ -116,10 +117,10 @@
       "detail": ""
     },
     {
-      "org": "Frontiers and Springer Nature journals",
-      "role": "Peer reviewer",
+      "org": "Peer review",
+      "role": "Reviewer for 11 journals",
       "dates": "",
-      "detail": "Frontiers in Immunology, Frontiers in Medicine, Frontiers in Nutrition, Frontiers in Cellular and Infection Microbiology, and Scientific Reports."
+      "detail": "Frontiers in Cardiovascular Medicine, Thrombosis Journal, BMC Gastroenterology, BMC Public Health, Scientific Reports, Discover Public Health, Brain and Behavior, Frontiers in Medicine, Frontiers in Pharmacology, Frontiers in Nutrition, and Frontiers in Cellular and Infection Microbiology."
     },
     {
       "org": "PublicationHub KSA",
@@ -827,15 +828,27 @@
   "news": [
     {
       "date": "Dec 2026",
-      "text": "Our paper on microaxial flow pumps in STEMI-related cardiogenic shock was published in Biomedicines.",
-      "url": "https://doi.org/10.3390/biomedicines14122992",
-      "link": "published in Biomedicines"
+      "text": "First Report Managed Care [wrote about our resmetirom study](https://www.hmpgloballearningnetwork.com/site/frmc/news/low-co-initiation-resmetirom-and-semaglutide-among-patients-mash)."
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Our paper on microaxial flow pumps in STEMI-related cardiogenic shock was [published in Biomedicines](https://doi.org/10.3390/biomedicines14122992)."
     },
     {
       "date": "Nov 2026",
-      "text": "Our study of resmetirom use in the United States came out in Diabetes, Obesity and Metabolism.",
-      "url": "https://doi.org/10.1111/dom.71562",
-      "link": "came out in Diabetes, Obesity and Metabolism"
+      "text": "Our study of resmetirom use in the United States [came out in Diabetes, Obesity and Metabolism](https://doi.org/10.1111/dom.71562)."
+    },
+    {
+      "date": "Nov 2026",
+      "text": "The Journal of the American Heart Association accepted our paper on quitting smoking after acute coronary syndrome. The [preprint](https://doi.org/10.64898/2026.04.21.26351432) is online."
+    },
+    {
+      "date": "Oct 2026",
+      "text": "The Global Burden of Disease study of measles, which I contributed to, was [published in Nature Medicine](https://doi.org/10.1038/s41591-026-04661-7) and [covered by Technology Networks](https://www.technologynetworks.com/biopharma/news/urgent-action-is-needed-global-measles-progress-backtracks-as-cases-rise-40-since-2019-417656)."
+    },
+    {
+      "date": "Oct 2026",
+      "text": "My abstract on takotsubo cardiomyopathy was [selected for a rapid-fire oral session at CHEST 2026](https://doi.org/10.1016/j.chest.2026.07.434)."
     },
     {
       "date": "Oct 2026",
@@ -843,15 +856,11 @@
     },
     {
       "date": "Aug 2026",
-      "text": "The Yale Department of Internal Medicine welcomed its new faculty, staff, and postdocs, including me.",
-      "url": "https://medicine.yale.edu/news-article/new-faculty-staff-internal-medicine-august-2026/",
-      "link": "welcomed its new faculty, staff, and postdocs"
+      "text": "The Yale Department of Internal Medicine [welcomed its new faculty, staff, and postdocs](https://medicine.yale.edu/news-article/new-faculty-staff-internal-medicine-august-2026/), including me."
     },
     {
       "date": "Jul 2026",
-      "text": "I started as a postdoctoral fellow at Yale. I wrote about it on LinkedIn.",
-      "url": "https://www.linkedin.com/posts/najamgohar_happy-to-share-that-i-have-joined-yale-university-activity-7489477325294657536-rBZP",
-      "link": "wrote about it on LinkedIn"
+      "text": "I started as a postdoctoral fellow at Yale. I [wrote about it on LinkedIn](https://www.linkedin.com/posts/najamgohar_happy-to-share-that-i-have-joined-yale-university-activity-7489477325294657536-rBZP)."
     }
   ],
   "bio": [

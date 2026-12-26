@@ -39,9 +39,9 @@ PAGES = [  # route, menu label, page title, line on the home page
     ("publications", "Publications", "Publications", "Original research, reviews, and consortium papers."),
     ("abstracts", "Abstracts", "Conference abstracts", "Cardiology, hematology, oncology, gastroenterology, and other meetings."),
     ("experience", "Experience", "Experience", "Research and clinical training, education, and skills."),
-    ("service", "Service", "Service and awards", "Peer review, mentoring, and medical college activities."),
+    ("activities", "Activities", "Activities and awards", "Peer review, mentoring, and medical college activities."),
 ]
-MOVED = {"profile": "home", "news": "home", "contact": "home", "skills": "experience"}  # old addresses still work
+MOVED = {"profile": "home", "news": "home", "contact": "home", "skills": "experience", "service": "activities"}  # old addresses still work
 
 
 # ---------------------------------------------------------------- pages
@@ -55,10 +55,7 @@ def page(route, title, body):
 
 
 def news_html(n):
-    text = e(n["text"])
-    if n.get("url"):
-        text = text.replace(e(n["link"]), link(n["url"], e(n["link"])), 1)
-    return f'<li><span class="when">{e(n["date"])}</span><span>{text}</span></li>'
+    return f'<li><span class="when">{e(n["date"])}</span><span>{prose(n["text"])}</span></li>'
 
 
 def home_html():
@@ -109,7 +106,7 @@ def paper_html(p):
 
 def publications_html():
     scholar, orcid = (next(s["url"] for s in C["socials"] if s["key"] == k) for k in ("scholar", "orcid"))
-    lead = f'<p class="lead">Long author lists are shortened. Full records are on {link(scholar, "Google Scholar")} and {link(orcid, "ORCID")}.</p>'
+    lead = f'<p class="lead">Full records are on {link(scholar, "Google Scholar")} and {link(orcid, "ORCID")}.</p>'
     out = [lead]
     for g in PAPERS:
         for topic in g.get("topics", [None]):  # original research is split by topic
@@ -157,14 +154,14 @@ def experience_html():
     return page("experience", "Experience", "".join(out))
 
 
-def service_html():
+def activities_html():
     out = [entry_html(x["org"], x["role"], x["dates"], detail=x["detail"]) for x in C["service"]]
     out.append("<h2>Award</h2>" if len(C["awards"]) == 1 else "<h2>Awards</h2>")
     out += [entry_html(a["title"], a["org"], a["date"]) for a in C["awards"]]
     out.append("<h2>Medical college</h2>")
     out += [entry_html(x["org"], x["role"], x["dates"], detail=x["detail"]) for x in C["leadership"]]
     out.append(f'<p>{e(C["volunteering"])}</p><p>{e(C["college_prizes"])}</p>')
-    return page("service", "Service and awards", "".join(out))
+    return page("activities", "Activities and awards", "".join(out))
 
 
 # ---------------------------------------------------------------- style
@@ -222,11 +219,11 @@ h1 + .entry,h1 + .lead,h1 + h2{margin-top:1.6em}
 .entry p{margin:0}
 .entry ul{margin:.4em 0 0;padding-left:1.1em;list-style:disc}
 .entry li{margin-bottom:.25em}
-#service > .entry:has(> .when:empty){display:block}
+#activities > .entry:has(> .when:empty){display:block}
 dl{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:.5em 0;margin:0}
 dt{color:#525a63}
 dd{margin:0}
-#service > p,#experience > p{max-width:40em}
+#activities > p,#experience > p{max-width:40em}
 footer{padding-block:0 56px;font-size:1rem;color:#525a63}
 
 .js .view{display:none}
@@ -289,7 +286,7 @@ head = (
 )
 body = (
     '<a class="skip" href="#main">Skip to content</a>\n' + nav_html() + '\n<main id="main">\n'
-    + "\n".join([home_html(), publications_html(), abstracts_html(), experience_html(), service_html()])
+    + "\n".join([home_html(), publications_html(), abstracts_html(), experience_html(), activities_html()])
     + f'\n</main>\n<footer class="wrap">Last updated {e(C["updated"])}</footer>\n<script>{JS}</script>\n'
 )
 full = (
