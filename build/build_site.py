@@ -832,6 +832,9 @@ full = (
     '<!doctype html>\n<html lang="en">\n<head>\n'
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     '<meta name="color-scheme" content="light">\n'
+    '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">\n'
+    '<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">\n'
+    '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n'
     + head_common
     + "</head>\n<body>\n" + body + "</body>\n</html>\n"
 )
