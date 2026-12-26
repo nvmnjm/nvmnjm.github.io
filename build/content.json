@@ -4,7 +4,6 @@
   "role": "Postdoctoral Fellow, Section of Digestive Diseases",
   "institution": "Yale School of Medicine",
   "location": "New Haven, Connecticut",
-  "tagline": "Physician-researcher working on cardiovascular, cardiometabolic, and metabolic liver disease outcomes with real-world clinical data.",
   "updated": "December 2026",
   "email": "najam.gohar@yale.edu",
   "socials": [
@@ -16,7 +15,7 @@
     },
     {
       "key": "yale",
-      "label": "Yale Profile",
+      "label": "Yale profile",
       "url": "https://medicine.yale.edu/profile/najam-gohar/",
       "display": "medicine.yale.edu/profile/najam-gohar"
     },
@@ -39,15 +38,6 @@
       "display": "0000-0003-0278-3996"
     }
   ],
-  "profile": "Najam Gohar is a physician-researcher and Postdoctoral Fellow at Yale School of Medicine with experience in cardiovascular outcomes research, clinical epidemiology, real-world evidence, large-scale health data, multi-omics, and scientific writing. He uses Python, R, SQL, and statistical software across All of Us, Truveta, TriNetX, UK Biobank, HCUP NIS, and CDC WONDER.",
-  "interests": [
-    "Cardiovascular and cardiometabolic outcomes",
-    "Metabolic liver disease",
-    "Predictive modeling",
-    "Multimodal clinical data",
-    "Genomics, transcriptomics, and proteomics",
-    "Evidence synthesis"
-  ],
   "experience": [
     {
       "org": "Yale School of Medicine, Section of Digestive Diseases",
@@ -55,33 +45,32 @@
       "dates": "Jul 2026 – Present",
       "location": "New Haven, Connecticut",
       "bullets": [
-        "Analyze electronic health record, survey, physical-measurement, genomic, RNA-seq, and proteomic data in the All of Us Researcher Workbench using Python, R, SQL, Jupyter notebooks, and the OMOP Common Data Model.",
-        "Build longitudinal cohorts and phenotype definitions in Truveta; perform data cleaning, propensity-score matching, survival analysis, and predictive modeling.",
-        "Support metabolic dysfunction-associated steatotic liver disease and chronic liver disease studies through quantitative and multi-omic analysis, bench-based research, literature review, manuscript development, and scientific presentations.",
-        "Select and learn software according to each research question, adapting workflows across data platforms and statistical environments."
+        "Analyze health record, genomic, RNA-seq, and proteomic data from the All of Us Research Program.",
+        "Build patient cohorts in Truveta for outcome and survival analyses.",
+        "Work on studies of metabolic dysfunction-associated steatotic liver disease and other chronic liver disease, including lab work."
       ]
     },
     {
-      "org": "Multicenter Research Collaborations",
-      "role": "Clinical Outcomes Research Collaborator",
+      "org": "Multicenter clinical research",
+      "role": "Collaborator",
       "dates": "2023 – Present",
       "location": "",
       "bullets": [
-        "Design and conduct retrospective cohort studies using TriNetX, HCUP NIS, CDC WONDER, and other large health datasets across cardiovascular, cardiometabolic, gastrointestinal, hematologic, and oncologic conditions.",
-        "Define exposures, outcomes, covariates, and subgroups; conduct regression, propensity-score, time-to-event, and sensitivity analyses; and translate findings into manuscripts and conference abstracts.",
-        "Coordinate collaborative projects from research-question development through analysis, interpretation, journal submission, and responses to peer review."
+        "Run retrospective studies in TriNetX, the National Inpatient Sample, and CDC WONDER, mostly on cardiovascular disease.",
+        "Plan the analysis, run the statistics, and help write the paper.",
+        "Handle journal submission and replies to reviewers."
       ]
     },
     {
       "org": "Lahore General Hospital and Pakistan Institute of Neurosciences",
-      "role": "Internship",
+      "role": "Medical internship",
       "dates": "Jun 2025 – Jun 2026",
       "location": "Lahore, Pakistan",
       "bullets": []
     },
     {
       "org": "Aga Khan University Hospital",
-      "role": "Clinical Elective",
+      "role": "Clinical elective",
       "dates": "Jul 2024",
       "location": "Karachi, Pakistan",
       "bullets": []
@@ -103,52 +92,40 @@
   ],
   "skills": [
     {
-      "label": "Programming and analysis",
-      "value": "Python, R, SQL, Stata, SPSS, and Joinpoint"
+      "label": "Software",
+      "value": "Python, R, SQL, Stata, SPSS, Joinpoint, RevMan"
     },
     {
-      "label": "Clinical data platforms",
-      "value": "All of Us Researcher Workbench, Truveta, TriNetX, UK Biobank, HCUP National Inpatient Sample, and CDC WONDER"
-    },
-    {
-      "label": "Biomedical data",
-      "value": "Electronic health records, administrative data, surveys, physical measurements, genomics, RNA-seq, proteomics, genotype-linked clinical outcomes, and multimodal clinical data"
+      "label": "Data",
+      "value": "All of Us, Truveta, TriNetX, UK Biobank, HCUP National Inpatient Sample, CDC WONDER"
     },
     {
       "label": "Methods",
-      "value": "Retrospective cohort design, phenotype definition, propensity-score matching, logistic and linear regression, Kaplan-Meier and survival analysis, subgroup and sensitivity analyses, predictive modeling, and model evaluation"
+      "value": "Propensity-score matching, survival analysis, regression, predictive modeling, systematic review and meta-analysis"
     },
     {
-      "label": "Evidence synthesis",
-      "value": "Systematic reviews, diagnostic test accuracy studies, meta-analysis, and meta-regression using R, RevMan, and PRISMA methods"
-    },
-    {
-      "label": "Scientific communication",
-      "value": "Manuscript development, conference abstracts, presentations, publication-ready tables and figures, journal submissions, and responses to reviewers"
-    },
-    {
-      "label": "Technical adaptability",
-      "value": "Rapid evaluation and adoption of new software, analytical tools, and research platforms according to project needs"
+      "label": "Languages",
+      "value": "Urdu and English"
     }
   ],
   "service": [
     {
       "org": "IHME Global Burden of Disease Study",
       "role": "Senior Collaborator",
-      "dates": "Ongoing",
-      "detail": "Contribute to collaborative population-health research on global disease burden and health trends."
+      "dates": "",
+      "detail": ""
     },
     {
       "org": "Frontiers and Springer Nature journals",
-      "role": "Ad Hoc Peer Reviewer",
-      "dates": "Ongoing",
-      "detail": "Review manuscripts for Frontiers in Immunology, Frontiers in Medicine, Scientific Reports, Frontiers in Nutrition, and Frontiers in Cellular and Infection Microbiology."
+      "role": "Peer reviewer",
+      "dates": "",
+      "detail": "Frontiers in Immunology, Frontiers in Medicine, Frontiers in Nutrition, Frontiers in Cellular and Infection Microbiology, and Scientific Reports."
     },
     {
       "org": "PublicationHub KSA",
-      "role": "Research Mentor",
-      "dates": "Ongoing",
-      "detail": "Mentor early-career researchers in study design, database analysis, scientific writing, and publication development."
+      "role": "Research mentor",
+      "dates": "",
+      "detail": "Mentor early-career researchers in study design, database analysis, and scientific writing."
     }
   ],
   "mentees": [],
@@ -157,40 +134,49 @@
       "org": "AMCotomy Surgery Interest Group, Ameer-ud-Din Medical College",
       "role": "Co-founder",
       "dates": "Jun 2024 – Mar 2025",
-      "detail": "Organized the college’s inaugural suturing workshop for more than 300 medical students and secured donated materials and sponsorship support."
+      "detail": "Organized the college’s first suturing workshop, for more than 300 medical students, and found sponsors and donated materials."
     },
     {
       "org": "Ameer-ud-Din Society of Research",
-      "role": "Executive Finance Head",
+      "role": "Executive finance head",
       "dates": "Apr 2023 – Mar 2025",
-      "detail": "Managed budgets and financial operations for research workshops and mentorship activities."
+      "detail": "Managed the budget for research workshops and mentorship activities."
     }
   ],
-  "volunteering": "Held coordination and volunteer roles with the Ameer-ud-Din Patient Welfare Society, Ameer-ud-Din Child Education Program, Blood Donation Society, and Humanity Still Exists medical outreach program.",
-  "languages": [
-    {
-      "lang": "Urdu",
-      "level": "Native"
-    },
-    {
-      "lang": "English",
-      "level": "Near-native professional proficiency"
-    }
-  ],
-  "pub_note": "Author lists are abbreviated for readability. Complete records are available through Google Scholar and ORCID.",
+  "volunteering": "Volunteered with the Ameer-ud-Din Patient Welfare Society, the Ameer-ud-Din Child Education Program, the Blood Donation Society, and the Humanity Still Exists medical outreach program.",
   "groups": [
     {
       "key": "research",
-      "label": "Original Research",
-      "short": "Research",
+      "label": "Original research",
       "items": [
+        {
+          "authors": "Ahmed F*, Gohar N*, Hamza M, et al.",
+          "title": "Six-Month Outcomes of Microaxial Flow Pump Support in STEMI-Related Cardiogenic Shock: A Multicenter Real-World Analysis from the TriNetX Research Network",
+          "journal": "Biomedicines",
+          "year": "2026",
+          "cite": "14(12):2992",
+          "role": "Shared first author",
+          "doi": "10.3390/biomedicines14122992",
+          "date": "2026-12-16"
+        },
+        {
+          "authors": "Papadimopoulos I*, Gohar N*, Kokkorakis M, Anagnostakis F",
+          "title": "Real-World Initiation of Resmetirom and Recorded Incretin Exposure in the United States",
+          "journal": "Diabetes, Obesity and Metabolism",
+          "year": "2026",
+          "cite": "Online ahead of print",
+          "role": "Shared first author",
+          "doi": "10.1111/dom.71562",
+          "date": "2026-11-16"
+        },
         {
           "authors": "Qadeer A, Khawar M, Fouad M, Jain S, Pathak P, Muhammad A, Twayana AR, Ikbariah K, Gohar N, et al.",
           "title": "Pre-Infection COVID-19 Vaccination and Long-Term Cardiovascular Outcomes in Adults Without Preexisting Cardiovascular Disease: A Retrospective Cohort Study",
           "journal": "Health Science Reports",
           "year": "2026",
           "cite": "9(8):e73014",
-          "doi": "10.1002/hsr2.73014"
+          "doi": "10.1002/hsr2.73014",
+          "date": "2026-08-06"
         },
         {
           "authors": "Qadeer A, Fouad M, Bayomi D, Gohar N, et al.",
@@ -198,15 +184,17 @@
           "journal": "Journal of Intensive Care Medicine",
           "year": "2026",
           "cite": "Online ahead of print",
-          "doi": "10.1177/08850666261473208"
+          "doi": "10.1177/08850666261473208",
+          "date": "2026-07-30"
         },
         {
           "authors": "Ahmed F, Khan S, Gohar N, et al.",
           "title": "Comparative Outcomes of Direct Oral Anticoagulants Versus Warfarin in Patients With Atrial Fibrillation and Liver Cirrhosis: A Propensity Score-Matched TriNetX Analysis",
           "journal": "Journal of Thrombosis and Thrombolysis",
           "year": "2026",
-          "cite": "Online ahead of print",
-          "doi": "10.1007/s11239-026-03359-4"
+          "cite": "59(8):2735–2747",
+          "doi": "10.1007/s11239-026-03359-4",
+          "date": "2026-07-23"
         },
         {
           "authors": "Ahmed F, Khan S, Shafqat M, Mirza TR, Abdullah M, Gohar N, et al.",
@@ -214,7 +202,8 @@
           "journal": "Journal of Clinical Medicine",
           "year": "2026",
           "cite": "15(14):5410",
-          "doi": "10.3390/jcm15145410"
+          "doi": "10.3390/jcm15145410",
+          "date": "2026-07-10"
         },
         {
           "authors": "Qadeer A, Khalid MB, Syed R, Jain S, Zakaria F, Khan MHA, Gohar N, et al.",
@@ -222,7 +211,8 @@
           "journal": "Diabetes and Vascular Disease Research",
           "year": "2026",
           "cite": "23(3):14791641261465360",
-          "doi": "10.1177/14791641261465360"
+          "doi": "10.1177/14791641261465360",
+          "date": "2026-06-30"
         },
         {
           "authors": "Ahmed F, Gohar N, Shafqat M, et al.",
@@ -230,7 +220,8 @@
           "journal": "Journal of Clinical Medicine",
           "year": "2026",
           "cite": "15(13):4992",
-          "doi": "10.3390/jcm15134992"
+          "doi": "10.3390/jcm15134992",
+          "date": "2026-06-26"
         },
         {
           "authors": "Ahmed F, Gohar N, Raja HAA, et al.",
@@ -238,7 +229,8 @@
           "journal": "Journal of Arrhythmia",
           "year": "2026",
           "cite": "42(3):e70400",
-          "doi": "10.1002/joa3.70400"
+          "doi": "10.1002/joa3.70400",
+          "date": "2026-06-19"
         },
         {
           "authors": "Ahmed F, Khan S, Gohar N, et al.",
@@ -246,7 +238,8 @@
           "journal": "Biomedicines",
           "year": "2026",
           "cite": "14(6):1368",
-          "doi": "10.3390/biomedicines14061368"
+          "doi": "10.3390/biomedicines14061368",
+          "date": "2026-06-17"
         },
         {
           "authors": "Ahmed F, Khan S, Shafqat M, Gohar N, et al.",
@@ -254,7 +247,8 @@
           "journal": "Journal of Cardiovascular Development and Disease",
           "year": "2026",
           "cite": "13(6):222",
-          "doi": "10.3390/jcdd13060222"
+          "doi": "10.3390/jcdd13060222",
+          "date": "2026-05-23"
         },
         {
           "authors": "Ahmed F, Gohar N, Hamza M, et al.",
@@ -262,7 +256,8 @@
           "journal": "Cardiovascular Ultrasound",
           "year": "2026",
           "cite": "24(1):12",
-          "doi": "10.1186/s12947-026-00375-5"
+          "doi": "10.1186/s12947-026-00375-5",
+          "date": "2026-05-18"
         },
         {
           "authors": "Ahmed F, Khan S, Gohar N, et al.",
@@ -270,7 +265,8 @@
           "journal": "Biomedicines",
           "year": "2026",
           "cite": "14(5):1108",
-          "doi": "10.3390/biomedicines14051108"
+          "doi": "10.3390/biomedicines14051108",
+          "date": "2026-05-14"
         },
         {
           "authors": "Gohar N, Ahmed F, Ahmed H, Altaf MT, et al.",
@@ -278,39 +274,8 @@
           "journal": "BMC Cardiovascular Disorders",
           "year": "2026",
           "cite": "26(1):476",
-          "doi": "10.1186/s12872-026-05806-9"
-        },
-        {
-          "authors": "Qadeer A, Fouad M, Khawar M, Khan MH, Gohar N, et al.",
-          "title": "Impact of Peri-Procedural Red Blood Cell Transfusion on Clinical Outcomes in Transcatheter Aortic Valve Replacement: A Propensity-Matched Cohort Study",
-          "journal": "Catheterization and Cardiovascular Interventions",
-          "year": "2026",
-          "cite": "107(6):1835–1846",
-          "doi": "10.1002/ccd.70554"
-        },
-        {
-          "authors": "Ahmed F, Mirza TR, Iftikhar Z, … Gohar N.",
-          "title": "Trends and Disparities in Amyloidosis and Cardiovascular Disease Mortality: A Population-Based Retrospective Study in the United States 1999–2020",
-          "journal": "BMC Cardiovascular Disorders",
-          "year": "2026",
-          "cite": "26(1):184",
-          "doi": "10.1186/s12872-026-05510-8"
-        },
-        {
-          "authors": "Qadeer A, Khawar M, Ghaffar QBA, … Gohar N, et al.",
-          "title": "Impact of P2Y12 Inhibitor Pretreatment on Clinical Outcomes in ST-Segment Elevation Myocardial Infarction Undergoing Percutaneous Coronary Intervention: A Retrospective Cohort Study",
-          "journal": "Catheterization and Cardiovascular Interventions",
-          "year": "2026",
-          "cite": "107(4):1100–1111",
-          "doi": "10.1002/ccd.70449"
-        },
-        {
-          "authors": "Ahmed F, Mirza TR, Eltawansy S, Khan Z, Mashkoor Y, Gohar N, et al.",
-          "title": "Temporal and Demographic Disparities in Mortality Trends for Heart Failure and COPD-Associated Heart Failure in US Adults: A 1999–2020 Analysis of CDC WONDER Data",
-          "journal": "Cardiovascular Pathology",
-          "year": "2025",
-          "cite": "77:107735",
-          "doi": "10.1016/j.carpath.2025.107735"
+          "doi": "10.1186/s12872-026-05806-9",
+          "date": "2026-04-21"
         },
         {
           "authors": "Ahmed F, Ahmed H, Ishtiaq A, Gohar N, et al.",
@@ -318,38 +283,59 @@
           "journal": "Obesity Science and Practice",
           "year": "2026",
           "cite": "12(2):e70146",
-          "doi": "10.1002/osp4.70146"
+          "doi": "10.1002/osp4.70146",
+          "date": "2026-04-14"
         },
         {
-          "authors": "PakSurg Collaborative, including Gohar N.",
-          "title": "Epidemiology and Risk Factors of Surgical Site Infections in Elective Surgeries in Pakistan 2022–2023: A Multicentre Prospective Cohort Study From PakSurg 1",
-          "journal": "The Lancet Regional Health – Southeast Asia",
+          "authors": "Qadeer A, Fouad M, Khawar M, Khan MH, Gohar N, et al.",
+          "title": "Impact of Peri-Procedural Red Blood Cell Transfusion on Clinical Outcomes in Transcatheter Aortic Valve Replacement: A Propensity-Matched Cohort Study",
+          "journal": "Catheterization and Cardiovascular Interventions",
           "year": "2026",
-          "cite": "50:100786",
-          "doi": "10.1016/j.lansea.2026.100786"
+          "cite": "107(6):1835–1846",
+          "doi": "10.1002/ccd.70554",
+          "date": "2026-03-09"
+        },
+        {
+          "authors": "Ahmed F, Mirza TR, Iftikhar Z, … Gohar N.",
+          "title": "Trends and Disparities in Amyloidosis and Cardiovascular Disease Mortality: A Population-Based Retrospective Study in the United States 1999–2020",
+          "journal": "BMC Cardiovascular Disorders",
+          "year": "2026",
+          "cite": "26(1):184",
+          "doi": "10.1186/s12872-026-05510-8",
+          "date": "2026-01-30"
+        },
+        {
+          "authors": "Qadeer A, Khawar M, Ghaffar QBA, … Gohar N, et al.",
+          "title": "Impact of P2Y12 Inhibitor Pretreatment on Clinical Outcomes in ST-Segment Elevation Myocardial Infarction Undergoing Percutaneous Coronary Intervention: A Retrospective Cohort Study",
+          "journal": "Catheterization and Cardiovascular Interventions",
+          "year": "2026",
+          "cite": "107(4):1100–1111",
+          "doi": "10.1002/ccd.70449",
+          "date": "2025-12-29"
+        },
+        {
+          "authors": "Ahmed F, Mirza TR, Eltawansy S, Khan Z, Mashkoor Y, Gohar N, et al.",
+          "title": "Temporal and Demographic Disparities in Mortality Trends for Heart Failure and COPD-Associated Heart Failure in US Adults: A 1999–2020 Analysis of CDC WONDER Data",
+          "journal": "Cardiovascular Pathology",
+          "year": "2025",
+          "cite": "77:107735",
+          "doi": "10.1016/j.carpath.2025.107735",
+          "date": "2025-07-01"
         }
       ]
     },
     {
       "key": "reviews",
-      "label": "Systematic Reviews and Meta-Analyses",
-      "short": "Reviews",
+      "label": "Systematic reviews and meta-analyses",
       "items": [
         {
-          "authors": "Ahmed F, Haider F, Ali R, Arham M, Gohar N, et al.",
-          "title": "Extended Dual Versus Single Antiplatelet Therapy Following Percutaneous Coronary Intervention: A Bayesian Meta-Analysis and Regression on All-Cause Mortality",
-          "journal": "Catheterization and Cardiovascular Interventions",
+          "authors": "Haider F, Ahmed F, Junaid Y, … Gohar N, et al.",
+          "title": "Direct Oral Anticoagulants Versus Low-Molecular-Weight Heparins for Cancer-Associated Thromboembolism",
+          "journal": "World Journal of Clinical Cases",
           "year": "2026",
-          "cite": "107(2):510–519",
-          "doi": "10.1002/ccd.70363"
-        },
-        {
-          "authors": "Ahmed F, Haider F, Arham M, Dad A, … Gohar N, et al.",
-          "title": "Comparative Diagnostic Accuracy of Artificial Intelligence-Derived Risk Stratification Versus Conventional Risk Stratification Methods in Pulmonary Hypertension: A Systematic Review and Meta-Analysis",
-          "journal": "Frontiers in Artificial Intelligence",
-          "year": "2025",
-          "cite": "8:1692829",
-          "doi": "10.3389/frai.2025.1692829"
+          "cite": "14(17):118087",
+          "doi": "10.12998/wjcc.v14.i17.118087",
+          "date": "2026-06-16"
         },
         {
           "authors": "Ahmed F, Haider F, Ali R, Arham M, … Gohar N, et al.",
@@ -357,15 +343,8 @@
           "journal": "Frontiers in Artificial Intelligence",
           "year": "2026",
           "cite": "8:1709489",
-          "doi": "10.3389/frai.2025.1709489"
-        },
-        {
-          "authors": "Haroon MM, Ahmad F, Ali R, Haider S, … Gohar N, et al.",
-          "title": "Transcatheter Left Ventricular Restoration in Ischemic Heart Failure and Dilated Cardiomyopathy",
-          "journal": "Catheterization and Cardiovascular Interventions",
-          "year": "2026",
-          "cite": "107(4):898–908",
-          "doi": "10.1002/ccd.70425"
+          "doi": "10.3389/frai.2025.1709489",
+          "date": "2026-01-13"
         },
         {
           "authors": "Ahmed F, Ali R, Haider F, Shah HH, Gohar N, et al.",
@@ -373,15 +352,35 @@
           "journal": "World Journal of Cardiology",
           "year": "2025",
           "cite": "17(12):113820",
-          "doi": "10.4330/wjc.v17.i12.113820"
+          "doi": "10.4330/wjc.v17.i12.113820",
+          "date": "2025-12-26"
         },
         {
-          "authors": "Haider F, Ahmed F, Junaid Y, … Gohar N, et al.",
-          "title": "Direct Oral Anticoagulants Versus Low-Molecular-Weight Heparins for Cancer-Associated Thromboembolism",
-          "journal": "World Journal of Clinical Cases",
+          "authors": "Haroon MM, Ahmad F, Ali R, Haider S, … Gohar N, et al.",
+          "title": "Transcatheter Left Ventricular Restoration in Ischemic Heart Failure and Dilated Cardiomyopathy",
+          "journal": "Catheterization and Cardiovascular Interventions",
           "year": "2026",
-          "cite": "14(17):118087",
-          "doi": "10.12998/wjcc.v14.i17.118087"
+          "cite": "107(4):898–908",
+          "doi": "10.1002/ccd.70425",
+          "date": "2025-12-15"
+        },
+        {
+          "authors": "Ahmed F, Haider F, Ali R, Arham M, Gohar N, et al.",
+          "title": "Extended Dual Versus Single Antiplatelet Therapy Following Percutaneous Coronary Intervention: A Bayesian Meta-Analysis and Regression on All-Cause Mortality",
+          "journal": "Catheterization and Cardiovascular Interventions",
+          "year": "2026",
+          "cite": "107(2):510–519",
+          "doi": "10.1002/ccd.70363",
+          "date": "2025-11-26"
+        },
+        {
+          "authors": "Ahmed F, Haider F, Arham M, Dad A, … Gohar N, et al.",
+          "title": "Comparative Diagnostic Accuracy of Artificial Intelligence-Derived Risk Stratification Versus Conventional Risk Stratification Methods in Pulmonary Hypertension: A Systematic Review and Meta-Analysis",
+          "journal": "Frontiers in Artificial Intelligence",
+          "year": "2025",
+          "cite": "8:1692829",
+          "doi": "10.3389/frai.2025.1692829",
+          "date": "2025-11-19"
         },
         {
           "authors": "Gohar N, Ejaz Z, Ahmed F, et al.",
@@ -389,38 +388,139 @@
           "journal": "JGH Open",
           "year": "2025",
           "cite": "9(3):e70143",
-          "doi": "10.1002/jgh3.70143"
+          "doi": "10.1002/jgh3.70143",
+          "date": "2025-03-22"
         }
       ]
     },
     {
-      "key": "preprints",
-      "label": "Accepted and Preprints",
-      "short": "Accepted and preprints",
+      "key": "consortium",
+      "label": "Consortium papers",
       "items": [
         {
-          "authors": "Gohar N, Mubeen S, Hamza M, et al.",
-          "title": "Six-Month Outcomes of Microaxial Flow Pump Support in STEMI-Related Cardiogenic Shock: A Multicenter Real-World Analysis From the TriNetX Research Network",
-          "journal": "BMC Cardiovascular Disorders",
-          "year": "",
-          "cite": "Accepted for publication",
-          "doi": ""
+          "authors": "Sartorius B, Shalev N, Poudyal I, ... Gohar N, et al.",
+          "title": "Global and Regional Burden of Measles and Vaccine Coverage Among Children Under 5 Years, 1990–2023: A Global Burden of Disease Study",
+          "journal": "Nature Medicine",
+          "year": "2026",
+          "cite": "32(11):4002–4020",
+          "doi": "10.1038/s41591-026-04661-7",
+          "date": "2026-10-21"
         },
+        {
+          "authors": "Cairns R, Buckley NA, Abdalla AN, ... Gohar N, et al.",
+          "title": "Global, Regional, and National Burden of Unintentional Poisoning, 1990–2023: Results From the Global Burden of Disease Study 2023",
+          "journal": "The Lancet Public Health",
+          "year": "2026",
+          "cite": "Online ahead of print",
+          "doi": "10.1016/S2468-2667(26)00173-8",
+          "date": "2026-10-01"
+        },
+        {
+          "authors": "Areda D, Kim H, Kang J, ... Gohar N, et al.",
+          "title": "Global, Regional, and National Burden of Tetanus in 204 Countries and Territories, 1990–2023: A Systematic Analysis for the Global Burden of Disease Study 2023",
+          "journal": "eClinicalMedicine",
+          "year": "2026",
+          "cite": "100:104202",
+          "doi": "10.1016/j.eclinm.2026.104202",
+          "date": "2026-10-01"
+        },
+        {
+          "authors": "PakSurg Collaborative, including Gohar N.",
+          "title": "Epidemiology and Risk Factors of Surgical Site Infections in Elective Surgeries in Pakistan 2022–2023: A Multicentre Prospective Cohort Study From PakSurg 1",
+          "journal": "The Lancet Regional Health – Southeast Asia",
+          "year": "2026",
+          "cite": "50:100786",
+          "doi": "10.1016/j.lansea.2026.100786",
+          "date": "2026-07-01"
+        }
+      ],
+      "note": "Large group studies on which I am one of the collaborating authors."
+    },
+    {
+      "key": "accepted",
+      "label": "Accepted, not yet published",
+      "items": [
         {
           "authors": "Qadeer A, Gohar N, Maniyar P, et al.",
           "title": "Addition of Bupropion or Varenicline to Nicotine Replacement Therapy After Acute Coronary Syndrome: A Propensity-Matched Real-World Analysis",
-          "journal": "medRxiv",
+          "journal": "Journal of the American Heart Association",
           "year": "2026",
-          "cite": "Preprint",
-          "doi": "10.64898/2026.04.21.26351432"
+          "cite": "Accepted for publication",
+          "doi": "10.64898/2026.04.21.26351432",
+          "doi_label": "Preprint",
+          "date": "2026-11-06"
+        },
+        {
+          "authors": "Khan A, ... Gohar N, et al.",
+          "title": "Genotype-Phenotype Associations and Clinical Outcomes in Dilated Cardiomyopathy: A Systematic Review and Meta-Analysis",
+          "journal": "Clinical Cardiology",
+          "year": "2026",
+          "cite": "Accepted for publication",
+          "doi": "",
+          "date": "2026-10-05"
         }
       ]
     },
     {
       "key": "abstracts",
-      "label": "Conference Abstracts",
-      "short": "Abstracts",
+      "label": "Conference abstracts",
       "items": [
+        {
+          "title": "Evolving Psychosocial Trends in Takotsubo Cardiomyopathy Patients: A Seven-Year National Perspective (2016–2022)",
+          "meeting": "CHEST Annual Meeting",
+          "year": "2026",
+          "role": "First author, rapid-fire oral",
+          "doi": "10.1016/j.chest.2026.07.434"
+        },
+        {
+          "title": "Outcomes and Mortality in Acute MI-Related Cardiogenic Shock on Mechanical Circulatory Support: A 2016–2022 National Inpatient Sample Study",
+          "meeting": "CHEST Annual Meeting",
+          "year": "2026",
+          "role": "First author",
+          "doi": "10.1016/j.chest.2026.07.403"
+        },
+        {
+          "title": "Impact of Implantable Cardioverter-Defibrillator (ICD) in Patients Hospitalized With Hypertrophic Obstructive Cardiomyopathy (HOCM)",
+          "meeting": "CHEST Annual Meeting",
+          "year": "2026",
+          "role": "First author",
+          "doi": "10.1016/j.chest.2026.07.479"
+        },
+        {
+          "title": "Concurrent Pulmonary Embolism in Hospitalized Heart Failure: A Nationwide Inpatient Sample Analysis of Complications, Resource Use, and Mortality (2016–2022)",
+          "meeting": "CHEST Annual Meeting",
+          "year": "2026",
+          "role": "First author",
+          "doi": "10.1016/j.chest.2026.07.549"
+        },
+        {
+          "title": "Trends in the Economic Burden of Heart Failure Hospitalizations in the United States: A Nationwide Analysis (2017–2022)",
+          "meeting": "CHEST Annual Meeting",
+          "year": "2026",
+          "role": "First author",
+          "doi": "10.1016/j.chest.2026.07.550"
+        },
+        {
+          "title": "Addition of Bupropion or Varenicline to Nicotine Replacement Therapy After Acute Coronary Syndrome: A Propensity-Matched Real-World Analysis",
+          "meeting": "American Heart Association Scientific Sessions",
+          "year": "2026",
+          "role": "Second author",
+          "doi": "10.1161/circ.154.suppl_1.15948"
+        },
+        {
+          "title": "Trends in Hospitalisations and Cardiac Transplants (CTs) Associated With Alcoholic Cardiomyopathy (ACM)",
+          "meeting": "American Heart Association Scientific Sessions",
+          "year": "2026",
+          "role": "Second author",
+          "doi": "10.1161/circ.154.suppl_1.10139"
+        },
+        {
+          "title": "Infective Endocarditis and Opioid Use Disorder: A Comparison of Clinical Profiles and Paradoxical In-Hospital Outcomes Using a National Inpatient Sample (2016–2022)",
+          "meeting": "CHEST Annual Meeting",
+          "year": "2026",
+          "role": "Second author",
+          "doi": "10.1016/j.chest.2026.07.987"
+        },
         {
           "title": "Unpacking the In-Hospital Multisystem Risks of Cardiac Catheterization in Patients With Hereditary Bleeding Disorders: A National Analysis",
           "meeting": "American College of Cardiology Scientific Session",
@@ -676,29 +776,9 @@
   ],
   "awards": [
     {
-      "title": "First Place, Mobile Photography",
-      "org": "Photowalk Katas Raj Temple, Ameer-ud-Din Medical College Arts and Photography Society",
-      "date": "Aug 2024"
-    },
-    {
-      "title": "Second Place, DSLR Photography",
-      "org": "Photowalk Katas Raj Temple, Ameer-ud-Din Medical College Arts and Photography Society",
-      "date": "Aug 2024"
-    },
-    {
-      "title": "Best Editor Award",
-      "org": "Intracollegiate Movie Competition, Ameer-ud-Din Dramatics Society",
-      "date": "Sep 2022"
-    },
-    {
-      "title": "Winner, Intracollegiate Debating Championship",
-      "org": "Debating Society of Ameer-ud-Din Medical College",
-      "date": "Dec 2021"
-    },
-    {
-      "title": "First Place, Mobile Photography",
-      "org": "Photowalk Kartarpur, Ameer-ud-Din Medical College Arts and Photography Society",
-      "date": "Jan 2020"
+      "title": "Outstanding Poster Award, YCARE 2026",
+      "org": "Yale School of Medicine",
+      "date": "Oct 2026"
     }
   ],
   "software": [
@@ -706,7 +786,7 @@
       "name": "focus.nvm",
       "role": "Developer",
       "year": "2026",
-      "detail": "focus.nvm is an open-source, installable focus timer with configurable work and break sessions, ambient audio, offline support, session-history tracking, heatmaps, and CSV export.",
+      "detail": "An open-source focus timer that works offline. It has adjustable work and break sessions, background sound, session history, and CSV export.",
       "links": [
         {
           "label": "Live application",
@@ -721,22 +801,37 @@
   ],
   "news": [
     {
-      "source": "LinkedIn",
-      "date": "August 1, 2026",
-      "sort": "2026-08-01",
-      "title": "Joined Yale University as a Postdoctoral Research Fellow",
-      "summary": "Najam announced on LinkedIn that he has joined Yale University as a Postdoctoral Research Fellow, working on metabolic dysfunction-associated steatotic liver disease (MASLD), one of the fastest-growing causes of liver cancer worldwide.",
-      "url": "https://www.linkedin.com/posts/najamgohar_happy-to-share-that-i-have-joined-yale-university-activity-7489477325294657536-rBZP",
-      "url_label": "View the post on LinkedIn"
+      "date": "Dec 2026",
+      "text": "Our paper on microaxial flow pumps in STEMI-related cardiogenic shock was published in Biomedicines.",
+      "url": "https://doi.org/10.3390/biomedicines14122992",
+      "link": "published in Biomedicines"
     },
     {
-      "source": "Yale School of Medicine",
-      "date": "August 27, 2026",
-      "sort": "2026-08-27",
-      "title": "Welcome New Faculty, Staff, and Postdocs in the Yale Department of Internal Medicine (August 2026)",
-      "summary": "The Department of Internal Medicine welcomed its new faculty, staff, and postdoctoral associates and fellows for August 2026. The list includes Najam Gohar, MBBS, as a new postdoctoral fellow in the Section of Digestive Diseases.",
+      "date": "Nov 2026",
+      "text": "Our study of resmetirom use in the United States came out in Diabetes, Obesity and Metabolism.",
+      "url": "https://doi.org/10.1111/dom.71562",
+      "link": "came out in Diabetes, Obesity and Metabolism"
+    },
+    {
+      "date": "Oct 2026",
+      "text": "I received an Outstanding Poster Award at YCARE 2026, Yale School of Medicine."
+    },
+    {
+      "date": "Aug 2026",
+      "text": "The Yale Department of Internal Medicine welcomed its new faculty, staff, and postdocs, including me.",
       "url": "https://medicine.yale.edu/news-article/new-faculty-staff-internal-medicine-august-2026/",
-      "url_label": "Read on medicine.yale.edu"
+      "link": "welcomed its new faculty, staff, and postdocs"
+    },
+    {
+      "date": "Jul 2026",
+      "text": "I started as a postdoctoral fellow at Yale. I wrote about it on LinkedIn.",
+      "url": "https://www.linkedin.com/posts/najamgohar_happy-to-share-that-i-have-joined-yale-university-activity-7489477325294657536-rBZP",
+      "link": "wrote about it on LinkedIn"
     }
-  ]
+  ],
+  "bio": [
+    "I work on metabolic liver disease. Before coming to Yale, I studied medicine at Ameer-ud-Din Medical College in Lahore, Pakistan, and did my internship at Lahore General Hospital and the Pakistan Institute of Neurosciences.",
+    "Most of my papers so far are on cardiovascular disease, and many of them use large patient databases such as TriNetX. At Yale I also work with genomic, RNA-seq, and proteomic data. I do my analysis in Python, R, and SQL."
+  ],
+  "college_prizes": "At medical college I also won three photography prizes (2020 and 2024), a film editing award (2022), and the college debating championship (2021)."
 }
