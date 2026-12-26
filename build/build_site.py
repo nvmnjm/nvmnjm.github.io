@@ -1,6 +1,7 @@
 """Builds index.html (the whole site) from content.json. Run: python build/build_site.py"""
 import json
 import os
+import re
 from collections import OrderedDict
 from html import escape
 
@@ -23,6 +24,11 @@ def e(s):
 def link(url, text):
     ext = "" if url.startswith(("#", "mailto:")) else ' target="_blank" rel="noopener"'
     return f'<a href="{e(url)}"{ext}>{text}</a>'
+
+
+def prose(s):
+    """Plain text with [words](address) links."""
+    return re.sub(r"\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)", lambda m: link(m[2].replace("&amp;", "&"), m[1]), e(s))
 
 
 GROUPS = OrderedDict((g["key"], g) for g in C["groups"])
@@ -56,15 +62,13 @@ def news_html(n):
 
 
 def home_html():
-    contact = "".join(f'<li>{link(s["url"], e(s["display"] if s["key"] == "email" else s["label"]))}</li>' for s in C["socials"])
-    first, *others = C["bio"]
     return (
         '<section class="view wrap home" id="home" aria-labelledby="h-home">'
         f'<h1 id="h-home" class="vh" tabindex="-1">{e(C["name"])}, {e(C["credentials"])}</h1>'
         '<div class="intro"><img src="assets/najam-gohar.jpg" alt="Portrait of Najam Gohar" width="762" height="974">'
-        f'<div><p class="role">{e(C["role"])}<br>{e(C["institution"])}</p><p>{e(first)}</p>'
-        + "".join(f"<p>{e(p)}</p>" for p in others)
-        + f'</div></div><ul class="contact">{contact}</ul>'
+        f'<div><p class="role">{e(C["role"])}<br>{e(C["institution"])}</p>'
+        + "".join(f"<p>{prose(p)}</p>" for p in C["bio"])
+        + f'</div></div><p class="contact">{prose(C["contact"])}</p>'
         f'<h2>News</h2><ul class="news">{"".join(news_html(n) for n in C["news"])}</ul>'
         "</section>"
     )
@@ -105,8 +109,13 @@ def paper_html(p):
 def publications_html():
     scholar, orcid = (next(s["url"] for s in C["socials"] if s["key"] == k) for k in ("scholar", "orcid"))
     lead = f'<p class="lead">Long author lists are shortened. Full records are on {link(scholar, "Google Scholar")} and {link(orcid, "ORCID")}.</p>'
-    return page("publications", "Publications", lead + "".join(
-        f'<h2>{e(g["label"])}</h2>' + (f'<p class="lead">{e(g["note"])}</p>' if g.get("note") else "") + f'<ul class="papers">{"".join(paper_html(p) for p in g["items"])}</ul>' for g in PAPERS))
+    out = [lead]
+    for g in PAPERS:
+        for topic in g.get("topics", [None]):  # original research is split by topic
+            items = [p for p in g["items"] if topic is None or p["topic"] == topic]
+            note = f'<p class="lead">{e(g["note"])}</p>' if g.get("note") else ""
+            out.append(f'<h2>{e(topic or g["label"])}</h2>{note}<ul class="papers">{"".join(paper_html(p) for p in items)}</ul>')
+    return page("publications", "Publications", "".join(out))
 
 
 def abstracts_html():
@@ -190,7 +199,7 @@ nav a[aria-current]{text-decoration-color:currentColor}
 
 .intro{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 36px}
 .role{margin:-.3em 0 1.1em}
-.contact{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:1.8em}
+.contact{margin:1.6em 0 0}
 .news li{display:grid;grid-template-columns:5.2em 1fr;margin-bottom:.6em}
 
 .papers li{max-width:44em;margin-bottom:1.35em}
@@ -260,7 +269,7 @@ JS = """
 """.replace("__NAME__", json.dumps(C["name"])).replace("__TITLES__", json.dumps({p[0]: p[2] for p in PAGES}))
 
 # ---------------------------------------------------------------- output
-description = f'{C["name"]}, {C["credentials"]}, is a postdoctoral fellow in the Section of Digestive Diseases at Yale School of Medicine. He studies cardiovascular and metabolic liver disease using clinical data.'
+description = f'{C["name"]}, {C["credentials"]}, is a postdoctoral fellow at Yale School of Medicine. He studies cardiovascular and metabolic disease using large patient databases.'
 photo = SITE_URL + "/assets/najam-gohar.jpg"
 jsonld = {
     "@context": "https://schema.org", "@type": "Person", "name": C["name"], "honorificSuffix": C["credentials"],

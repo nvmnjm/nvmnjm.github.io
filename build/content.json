@@ -1,7 +1,7 @@
 {
   "name": "Najam Gohar",
   "credentials": "MBBS",
-  "role": "Postdoctoral Fellow, Section of Digestive Diseases",
+  "role": "Postdoctoral Fellow, Department of Internal Medicine",
   "institution": "Yale School of Medicine",
   "location": "New Haven, Connecticut",
   "updated": "December 2026",
@@ -40,14 +40,14 @@
   ],
   "experience": [
     {
-      "org": "Yale School of Medicine, Section of Digestive Diseases",
+      "org": "Yale School of Medicine, Department of Internal Medicine",
       "role": "Postdoctoral Fellow",
       "dates": "Jul 2026 – Present",
       "location": "New Haven, Connecticut",
       "bullets": [
         "Analyze health record, genomic, RNA-seq, and proteomic data from the All of Us Research Program.",
         "Build patient cohorts in Truveta for outcome and survival analyses.",
-        "Work on studies of metabolic dysfunction-associated steatotic liver disease and other chronic liver disease, including lab work."
+        "Study metabolic disease, including steatotic liver disease, with some lab work."
       ]
     },
     {
@@ -56,7 +56,7 @@
       "dates": "2023 – Present",
       "location": "",
       "bullets": [
-        "Run retrospective studies in TriNetX, the National Inpatient Sample, and CDC WONDER, mostly on cardiovascular disease.",
+        "Run retrospective studies in TriNetX, the National Inpatient Sample, and CDC WONDER, mostly on cardiovascular and metabolic disease.",
         "Plan the analysis, run the statistics, and help write the paper.",
         "Handle journal submission and replies to reviewers."
       ]
@@ -157,7 +157,8 @@
           "cite": "14(12):2992",
           "role": "Shared first author",
           "doi": "10.3390/biomedicines14122992",
-          "date": "2026-12-16"
+          "date": "2026-12-16",
+          "topic": "Heart failure and cardiogenic shock"
         },
         {
           "authors": "Papadimopoulos I*, Gohar N*, Kokkorakis M, Anagnostakis F",
@@ -167,7 +168,8 @@
           "cite": "Online ahead of print",
           "role": "Shared first author",
           "doi": "10.1111/dom.71562",
-          "date": "2026-11-16"
+          "date": "2026-11-16",
+          "topic": "Obesity, diabetes, and metabolic disease"
         },
         {
           "authors": "Qadeer A, Khawar M, Fouad M, Jain S, Pathak P, Muhammad A, Twayana AR, Ikbariah K, Gohar N, et al.",
@@ -176,7 +178,8 @@
           "year": "2026",
           "cite": "9(8):e73014",
           "doi": "10.1002/hsr2.73014",
-          "date": "2026-08-06"
+          "date": "2026-08-06",
+          "topic": "Coronary, valve, and other heart disease"
         },
         {
           "authors": "Qadeer A, Fouad M, Bayomi D, Gohar N, et al.",
@@ -185,7 +188,8 @@
           "year": "2026",
           "cite": "Online ahead of print",
           "doi": "10.1177/08850666261473208",
-          "date": "2026-07-30"
+          "date": "2026-07-30",
+          "topic": "Atrial fibrillation and anticoagulation"
         },
         {
           "authors": "Ahmed F, Khan S, Gohar N, et al.",
@@ -194,7 +198,8 @@
           "year": "2026",
           "cite": "59(8):2735–2747",
           "doi": "10.1007/s11239-026-03359-4",
-          "date": "2026-07-23"
+          "date": "2026-07-23",
+          "topic": "Atrial fibrillation and anticoagulation"
         },
         {
           "authors": "Ahmed F, Khan S, Shafqat M, Mirza TR, Abdullah M, Gohar N, et al.",
@@ -203,7 +208,8 @@
           "year": "2026",
           "cite": "15(14):5410",
           "doi": "10.3390/jcm15145410",
-          "date": "2026-07-10"
+          "date": "2026-07-10",
+          "topic": "Atrial fibrillation and anticoagulation"
         },
         {
           "authors": "Qadeer A, Khalid MB, Syed R, Jain S, Zakaria F, Khan MHA, Gohar N, et al.",
@@ -212,7 +218,8 @@
           "year": "2026",
           "cite": "23(3):14791641261465360",
           "doi": "10.1177/14791641261465360",
-          "date": "2026-06-30"
+          "date": "2026-06-30",
+          "topic": "Obesity, diabetes, and metabolic disease"
         },
         {
           "authors": "Ahmed F, Gohar N, Shafqat M, et al.",
@@ -221,7 +228,8 @@
           "year": "2026",
           "cite": "15(13):4992",
           "doi": "10.3390/jcm15134992",
-          "date": "2026-06-26"
+          "date": "2026-06-26",
+          "topic": "Atrial fibrillation and anticoagulation"
         },
         {
           "authors": "Ahmed F, Gohar N, Raja HAA, et al.",
@@ -230,7 +238,8 @@
           "year": "2026",
           "cite": "42(3):e70400",
           "doi": "10.1002/joa3.70400",
-          "date": "2026-06-19"
+          "date": "2026-06-19",
+          "topic": "Atrial fibrillation and anticoagulation"
         },
         {
           "authors": "Ahmed F, Khan S, Gohar N, et al.",
@@ -239,7 +248,8 @@
           "year": "2026",
           "cite": "14(6):1368",
           "doi": "10.3390/biomedicines14061368",
-          "date": "2026-06-17"
+          "date": "2026-06-17",
+          "topic": "Heart failure and cardiogenic shock"
         },
         {
           "authors": "Ahmed F, Khan S, Shafqat M, Gohar N, et al.",
@@ -248,7 +258,8 @@
           "year": "2026",
           "cite": "13(6):222",
           "doi": "10.3390/jcdd13060222",
-          "date": "2026-05-23"
+          "date": "2026-05-23",
+          "topic": "Coronary, valve, and other heart disease"
         },
         {
           "authors": "Ahmed F, Gohar N, Hamza M, et al.",
@@ -257,7 +268,8 @@
           "year": "2026",
           "cite": "24(1):12",
           "doi": "10.1186/s12947-026-00375-5",
-          "date": "2026-05-18"
+          "date": "2026-05-18",
+          "topic": "Atrial fibrillation and anticoagulation"
         },
         {
           "authors": "Ahmed F, Khan S, Gohar N, et al.",
@@ -266,7 +278,8 @@
           "year": "2026",
           "cite": "14(5):1108",
           "doi": "10.3390/biomedicines14051108",
-          "date": "2026-05-14"
+          "date": "2026-05-14",
+          "topic": "Heart failure and cardiogenic shock"
         },
         {
           "authors": "Gohar N, Ahmed F, Ahmed H, Altaf MT, et al.",
@@ -275,7 +288,8 @@
           "year": "2026",
           "cite": "26(1):476",
           "doi": "10.1186/s12872-026-05806-9",
-          "date": "2026-04-21"
+          "date": "2026-04-21",
+          "topic": "Heart failure and cardiogenic shock"
         },
         {
           "authors": "Ahmed F, Ahmed H, Ishtiaq A, Gohar N, et al.",
@@ -284,7 +298,8 @@
           "year": "2026",
           "cite": "12(2):e70146",
           "doi": "10.1002/osp4.70146",
-          "date": "2026-04-14"
+          "date": "2026-04-14",
+          "topic": "Obesity, diabetes, and metabolic disease"
         },
         {
           "authors": "Qadeer A, Fouad M, Khawar M, Khan MH, Gohar N, et al.",
@@ -293,7 +308,8 @@
           "year": "2026",
           "cite": "107(6):1835–1846",
           "doi": "10.1002/ccd.70554",
-          "date": "2026-03-09"
+          "date": "2026-03-09",
+          "topic": "Coronary, valve, and other heart disease"
         },
         {
           "authors": "Ahmed F, Mirza TR, Iftikhar Z, … Gohar N.",
@@ -302,7 +318,8 @@
           "year": "2026",
           "cite": "26(1):184",
           "doi": "10.1186/s12872-026-05510-8",
-          "date": "2026-01-30"
+          "date": "2026-01-30",
+          "topic": "Coronary, valve, and other heart disease"
         },
         {
           "authors": "Qadeer A, Khawar M, Ghaffar QBA, … Gohar N, et al.",
@@ -311,7 +328,8 @@
           "year": "2026",
           "cite": "107(4):1100–1111",
           "doi": "10.1002/ccd.70449",
-          "date": "2025-12-29"
+          "date": "2025-12-29",
+          "topic": "Coronary, valve, and other heart disease"
         },
         {
           "authors": "Ahmed F, Mirza TR, Eltawansy S, Khan Z, Mashkoor Y, Gohar N, et al.",
@@ -320,8 +338,15 @@
           "year": "2025",
           "cite": "77:107735",
           "doi": "10.1016/j.carpath.2025.107735",
-          "date": "2025-07-01"
+          "date": "2025-07-01",
+          "topic": "Heart failure and cardiogenic shock"
         }
+      ],
+      "topics": [
+        "Heart failure and cardiogenic shock",
+        "Atrial fibrillation and anticoagulation",
+        "Coronary, valve, and other heart disease",
+        "Obesity, diabetes, and metabolic disease"
       ]
     },
     {
@@ -830,8 +855,10 @@
     }
   ],
   "bio": [
-    "I work on metabolic liver disease. Before coming to Yale, I studied medicine at Ameer-ud-Din Medical College in Lahore, Pakistan, and did my internship at Lahore General Hospital and the Pakistan Institute of Neurosciences.",
-    "Most of my papers so far are on cardiovascular disease, and many of them use large patient databases such as TriNetX. At Yale I also work with genomic, RNA-seq, and proteomic data. I do my analysis in Python, R, and SQL."
+    "I study cardiovascular and metabolic disease using large patient databases. My papers cover [heart failure](https://doi.org/10.1186/s12872-026-05806-9), [cardiogenic shock](https://doi.org/10.3390/biomedicines14122992), [atrial fibrillation](https://doi.org/10.1002/joa3.70400), and newer drugs for [obesity and diabetes](https://doi.org/10.1177/14791641261465360) and [fatty liver disease](https://doi.org/10.1111/dom.71562).",
+    "I came to Yale in July 2026. Before that, I studied medicine at Ameer-ud-Din Medical College in Lahore, Pakistan, and did my internship at Lahore General Hospital and the Pakistan Institute of Neurosciences.",
+    "I also work with genomic, RNA-seq, and proteomic data. I do my analysis in Python, R, and SQL."
   ],
-  "college_prizes": "At medical college I also won three photography prizes (2020 and 2024), a film editing award (2022), and the college debating championship (2021)."
+  "college_prizes": "At medical college I also won three photography prizes (2020 and 2024), a film editing award (2022), and the college debating championship (2021).",
+  "contact": "Email is the best way to reach me: [najam.gohar@yale.edu](mailto:najam.gohar@yale.edu). I am also on [LinkedIn](https://www.linkedin.com/in/najamgohar), [Google Scholar](https://scholar.google.com/citations?hl=en&user=_-4gO_kAAAAJ), [ORCID](https://orcid.org/0000-0003-0278-3996), and the [Yale website](https://medicine.yale.edu/profile/najam-gohar/)."
 }
