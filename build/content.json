@@ -1,7 +1,7 @@
 {
   "name": "Najam Gohar",
   "credentials": "MBBS",
-  "role": "Postdoctoral Fellow, Department of Internal Medicine",
+  "role": "Postdoctoral Fellow",
   "institution": "Yale School of Medicine",
   "location": "New Haven, Connecticut",
   "updated": "December 2026",
@@ -860,5 +860,5 @@
     "I also work with genomic, RNA-seq, and proteomic data. I do my analysis in Python, R, and SQL."
   ],
   "college_prizes": "At medical college I also won three photography prizes (2020 and 2024), a film editing award (2022), and the college debating championship (2021).",
-  "contact": "Email is the best way to reach me: [najam.gohar@yale.edu](mailto:najam.gohar@yale.edu). I am also on [LinkedIn](https://www.linkedin.com/in/najamgohar), [Google Scholar](https://scholar.google.com/citations?hl=en&user=_-4gO_kAAAAJ), [ORCID](https://orcid.org/0000-0003-0278-3996), and the [Yale website](https://medicine.yale.edu/profile/najam-gohar/)."
+  "department": "Department of Internal Medicine"
 }

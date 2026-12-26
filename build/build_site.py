@@ -62,13 +62,14 @@ def news_html(n):
 
 
 def home_html():
+    links = "".join(f'<li>{link(s["url"], e(s["display"] if s["key"] == "email" else s["label"]))}</li>' for s in C["socials"])
     return (
         '<section class="view wrap home" id="home" aria-labelledby="h-home">'
         f'<h1 id="h-home" class="vh" tabindex="-1">{e(C["name"])}, {e(C["credentials"])}</h1>'
         '<div class="intro"><img src="assets/najam-gohar.jpg" alt="Portrait of Najam Gohar" width="762" height="974">'
-        f'<div><p class="role">{e(C["role"])}<br>{e(C["institution"])}</p>'
-        + "".join(f"<p>{prose(p)}</p>" for p in C["bio"])
-        + f'</div></div><p class="contact">{prose(C["contact"])}</p>'
+        f'<p class="role"><b>{e(C["role"])}</b><br>{e(C["department"])}<br>{e(C["institution"])}</p></div>'
+        "<h2>About</h2>" + "".join(f"<p>{prose(p)}</p>" for p in C["bio"])
+        + f'<ul class="contact">{links}</ul>'
         f'<h2>News</h2><ul class="news">{"".join(news_html(n) for n in C["news"])}</ul>'
         "</section>"
     )
@@ -197,9 +198,10 @@ nav a[aria-current]{text-decoration-color:currentColor}
 .lead{max-width:40em;color:#525a63}
 .role,.when,.more{color:#525a63}
 
-.intro{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 36px}
-.role{margin:-.3em 0 1.1em}
-.contact{margin:1.6em 0 0}
+.intro{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 40px;align-items:center}
+.role{margin:0;font-size:1.25rem}
+.role b{color:#2b2f33}
+.contact{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:1.4em}
 .news li{display:grid;grid-template-columns:5.2em 1fr;margin-bottom:.6em}
 
 .papers li{max-width:44em;margin-bottom:1.35em}
@@ -235,7 +237,7 @@ footer{padding-block:0 56px;font-size:1rem;color:#525a63}
   .wrap{padding-inline:20px}
   .view{padding-block:36px 56px}
   .intro,.entry,dl{grid-template-columns:minmax(0,1fr)}
-  .intro img{width:170px;margin-bottom:24px}
+  .intro img{width:170px;margin-bottom:20px}
   dl{gap:0}dd{margin-bottom:.8em}
 }
 @media print{header,.skip{display:none}.js .view{display:block!important}}
