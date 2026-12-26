@@ -41,7 +41,7 @@ MOVED = {"profile": "home", "news": "home", "contact": "home", "skills": "experi
 # ---------------------------------------------------------------- pages
 def nav_html():
     items = [("home", "Home")] + [(r, label) for r, label, *_ in PAGES]
-    return '<header class="wrap"><nav aria-label="Pages">' + "".join(f'<a href="#{r}" data-route="{r}">{e(t)}</a>' for r, t in items) + "</nav></header>"
+    return f'<header><a class="name" href="#home">{e(C["name"])}, {e(C["credentials"])}</a><nav aria-label="Pages">' + "".join(f'<a href="#{r}" data-route="{r}">{e(t)}</a>' for r, t in items) + "</nav></header>"
 
 
 def page(route, title, body):
@@ -57,18 +57,15 @@ def news_html(n):
 
 def home_html():
     contact = "".join(f'<li>{link(s["url"], e(s["display"] if s["key"] == "email" else s["label"]))}</li>' for s in C["socials"])
-    choices = "".join(f'<li><a href="#{r}">{e(title)}</a><span>{e(line)}</span></li>' for r, _, title, line in PAGES)
+    first, *others = C["bio"]
     return (
         '<section class="view wrap home" id="home" aria-labelledby="h-home">'
-        '<div class="intro">'
-        f'<h1 id="h-home" tabindex="-1">{e(C["name"])}, {e(C["credentials"])}</h1>'
-        f'<p class="role">{e(C["role"])}<br>{e(C["institution"])}</p>'
-        + "".join(f"<p>{e(p)}</p>" for p in C["bio"])
-        + "</div>"
-        '<aside><img src="assets/najam-gohar.jpg" alt="Portrait of Najam Gohar" width="762" height="974">'
-        f"<ul>{contact}</ul></aside>"
-        f'<div class="rest"><ul class="choices">{choices}</ul>'
-        f'<h2>News</h2><ul class="news">{"".join(news_html(n) for n in C["news"])}</ul></div>'
+        f'<h1 id="h-home" class="vh" tabindex="-1">{e(C["name"])}, {e(C["credentials"])}</h1>'
+        '<div class="intro"><img src="assets/najam-gohar.jpg" alt="Portrait of Najam Gohar" width="762" height="974">'
+        f'<div><p class="role">{e(C["role"])}<br>{e(C["institution"])}</p><p>{e(first)}</p>'
+        + "".join(f"<p>{e(p)}</p>" for p in others)
+        + f'</div></div><ul class="contact">{contact}</ul>'
+        f'<h2>News</h2><ul class="news">{"".join(news_html(n) for n in C["news"])}</ul>'
         "</section>"
     )
 
@@ -164,11 +161,14 @@ def service_html():
 CSS = """
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
-body{margin:0;background:#fff;color:#1d2125;font:1.125rem/1.55 __FONT__}
-.wrap{max-width:900px;margin:0 auto;padding-inline:24px}
-a{color:#00356b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:#9db3cb}
+body{margin:0;background:#fff;color:#2b2f33;font:1.125rem/1.55 __FONT__}
+header{max-width:1080px;margin:0 auto;padding:56px 24px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 40px}
+.name{font-size:1.75rem;font-weight:600;text-decoration:none}
+.wrap{max-width:768px;margin:0 auto;padding-inline:24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:#8b939c}
 a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:2px solid #00356b;outline-offset:3px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 h1:focus{outline:none}
 h1,h2,h3{line-height:1.25;font-weight:600;margin:0}
 h1{font-size:2rem}
@@ -181,37 +181,29 @@ b{font-weight:600}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:6px 10px}
 .skip:focus{left:16px}
 
-nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding:26px 0 20px;border-bottom:1px solid #d5d9de}
-nav a{color:#1d2125;text-decoration:none}
-nav a:hover{text-decoration:underline}
-nav a[aria-current]{color:#00356b;font-weight:600}
-.view{padding-block:44px 72px;scroll-margin-top:140px}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+nav a{text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.35em}
+nav a[aria-current]{text-decoration-color:currentColor}
+.view{padding-block:72px 88px;scroll-margin-top:140px}
 .lead{max-width:40em;color:#525a63}
-.role,.when,.more,.choices span{color:#525a63}
+.role,.when,.more{color:#525a63}
 
-.home{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:0 56px}
-.home h1{font-size:2.25rem}
-.role{margin:.35em 0 1.5em}
-aside{grid-column:2;grid-row:1/3}
-aside ul{margin-top:14px;font-size:1rem;line-height:1.75}
-.rest{max-width:38em}
-.choices{margin-top:.8em}
-.choices li{margin-bottom:.75em}
-.choices a{font-weight:600}
-.choices span{display:block}
+.intro{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 36px}
+.role{margin:-.3em 0 1.1em}
+.contact{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:1.8em}
 .news li{display:grid;grid-template-columns:5.2em 1fr;margin-bottom:.6em}
 
 .papers li{max-width:44em;margin-bottom:1.35em}
 .papers p{margin:0}
 .papers .title{font-weight:600;line-height:1.4}
-.papers .title a{text-decoration-color:transparent}
+.papers .title a{text-decoration-color:#ccd1d7}
 .papers .title a:hover{text-decoration-color:currentColor}
 .papers p + p{font-size:1.0625rem}
 .more a{margin-left:.5em}
 #abstracts h3{margin:1.7em 0 .6em}
 #abstracts h2 + h3{margin-top:0}
 .short li{max-width:44em;margin-bottom:.7em;line-height:1.45}
-.short a{text-decoration-color:transparent}
+.short a{text-decoration-color:#ccd1d7}
 .short a:hover{text-decoration-color:currentColor}
 
 .entry{display:grid;grid-template-columns:10.5em minmax(0,1fr);align-items:baseline;margin-bottom:1.6em}
@@ -224,24 +216,24 @@ dl{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:.5em 0;margin:0}
 dt{color:#525a63}
 dd{margin:0}
 #service > p,#experience > p{max-width:40em}
-footer{border-top:1px solid #d5d9de;padding-block:18px 40px;font-size:1rem;color:#525a63}
+footer{padding-block:0 56px;font-size:1rem;color:#525a63}
 
 .js .view{display:none}
 @media (max-width:700px){
   body{font-size:1.0625rem}
+  header{padding:28px 20px 0;flex-direction:column}
+  nav{gap:4px 18px}
   .wrap{padding-inline:20px}
-  nav{gap:4px 20px;padding:18px 0 14px}
-  .view{padding-block:28px 56px}
-  .home aside{grid-column:1;grid-row:1;display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:end;margin-bottom:26px}
-  aside ul{margin:0;line-height:1.7;overflow-wrap:anywhere}
-  .home,.entry,dl{grid-template-columns:minmax(0,1fr)}
+  .view{padding-block:36px 56px}
+  .intro,.entry,dl{grid-template-columns:minmax(0,1fr)}
+  .intro img{width:170px;margin-bottom:24px}
   dl{gap:0}dd{margin-bottom:.8em}
 }
-@media print{header,.skip{display:none}.js .view{display:block!important}.js .home{display:grid!important}}
+@media print{header,.skip{display:none}.js .view{display:block!important}}
 """.replace("__FONT__", FONT)
 
 ROUTES = ["home"] + [p[0] for p in PAGES]
-CSS += ",".join(f'.js[data-route="{r}"] #{r}' for r in ROUTES if r != "home") + '{display:block}\n.js[data-route="home"] #home{display:grid}\n'
+CSS += ",".join(f'.js[data-route="{r}"] #{r}' for r in ROUTES) + '{display:block}\n'
 
 EARLY_JS = (  # picks the page before anything is drawn
     "var R=" + json.dumps(ROUTES) + ",M=" + json.dumps(MOVED) + ";"
