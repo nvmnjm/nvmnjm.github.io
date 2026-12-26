@@ -82,16 +82,17 @@ ABSTRACT_SCOPE = "Abstracts presented at national and international meetings in 
 PAGES = [
     # route, nav label, page title, tile description, tile meta
     ("profile", "Profile", "Profile", "Background and research interests.", plural(len(C["interests"]), "research interest")),
-    ("experience", "Experience", "Experience", "Yale postdoctoral fellowship, research collaborations, clinical training, and education.", f"{plural(len(C['experience']), 'role')} · {plural(len(C['education']), 'degree')}"),
-    ("publications", "Publications", "Publications", "Peer-reviewed articles, systematic reviews, accepted manuscripts, and preprints, with DOI and PubMed links where available.", plural(n_articles, "article")),
-    ("abstracts", "Abstracts", "Conference Abstracts", ABSTRACT_SCOPE, f"{plural(counts['abstracts'], 'abstract')} · {n_first} as first author"),
+    ("experience", "Experience", "Experience", "Positions, training, and education.", f"{plural(len(C['experience']), 'role')} · {plural(len(C['education']), 'degree')}"),
+    ("publications", "Publications", "Publications", "Articles, reviews, and preprints.", plural(n_articles, "article")),
+    ("abstracts", "Abstracts", "Conference Abstracts", "Presented at national and international meetings.", f"{plural(counts['abstracts'], 'abstract')} · {n_first} as first author"),
     ("news", "News", "News", "Announcements and updates.", plural(len(news_sorted), "update")),
-    ("skills", "Skills", "Skills and Software", "Analysis tools, data platforms, methods, and an open-source project.", f"{plural(len(C['skills']), 'area')} · {plural(len(C.get('software', [])), 'project')}"),
-    ("service", "Service", "Service and Awards", "Peer review, mentorship, leadership, and distinctions.", f"{plural(len(C['service']), 'service role')} · {plural(len(C.get('awards', [])), 'award')}"),
+    ("skills", "Skills", "Skills and Software", "Analysis tools, platforms, and methods.", f"{plural(len(C['skills']), 'area')} · {plural(len(C.get('software', [])), 'project')}"),
+    ("service", "Service", "Service and Awards", "Peer review, leadership, and awards.", f"{plural(len(C['service']), 'service role')} · {plural(len(C.get('awards', [])), 'award')}"),
     ("contact", "Contact", "Contact", "Email and professional profiles.", f"Email and {plural(len(C['socials']) - 1, 'profile')}"),
 ]
 ROUTES = ["home"] + [p[0] for p in PAGES]
 TITLES = {p[0]: p[2] for p in PAGES}
+TILE_TITLES = {"abstracts": "Abstracts"}  # shorter than the page title so the tile keeps one line
 
 
 # ---------------------------------------------------------------- shared pieces
@@ -141,7 +142,7 @@ def home_html():
     for i, (route, label, title, desc, meta) in enumerate(PAGES):
         tiles.append(
             f'<li style="--i:{i}"><a class="tile" href="#{route}">'
-            f'<span class="tile-top"><span class="tile-title">{e(title)}</span>{ICON_ARROW}</span>'
+            f'<span class="tile-top"><span class="tile-title">{e(TILE_TITLES.get(route, title))}</span>{ICON_ARROW}</span>'
             f'<span class="tile-desc">{e(desc)}</span>'
             f'<span class="tile-meta">{e(meta)}</span></a></li>'
         )
@@ -197,12 +198,12 @@ def links_html(item):
     links = []
     if doi:
         label = item.get("doi_label", "DOI")
-        links.append(f'<a href="https://doi.org/{e(doi)}" target="_blank" rel="noopener"><span class="lbl">{e(label)}</span> {e(doi)}{ICON_EXT}</a>')
+        links.append(f'<a href="https://doi.org/{e(doi)}" target="_blank" rel="noopener" aria-label="{e(label)} {e(doi)}" title="{e(doi)}"><span class="lbl">{e(label)}</span>{ICON_EXT}</a>')
         pmid, pmcid = PMID.get(doi.lower(), (None, None))
         if pmid:
-            links.append(f'<a href="https://pubmed.ncbi.nlm.nih.gov/{e(pmid)}/" target="_blank" rel="noopener"><span class="lbl">PubMed</span> {e(pmid)}{ICON_EXT}</a>')
+            links.append(f'<a href="https://pubmed.ncbi.nlm.nih.gov/{e(pmid)}/" target="_blank" rel="noopener" aria-label="PubMed {e(pmid)}" title="PMID {e(pmid)}"><span class="lbl">PubMed</span>{ICON_EXT}</a>')
         if pmcid:
-            links.append(f'<a href="https://pmc.ncbi.nlm.nih.gov/articles/{e(pmcid)}/" target="_blank" rel="noopener"><span class="lbl">PMC</span> {e(pmcid[3:])}{ICON_EXT}</a>')
+            links.append(f'<a href="https://pmc.ncbi.nlm.nih.gov/articles/{e(pmcid)}/" target="_blank" rel="noopener" aria-label="PMC {e(pmcid[3:])}" title="{e(pmcid)}"><span class="lbl">PMC</span>{ICON_EXT}</a>')
     if item.get("url"):
         links.append(f'<a href="{e(item["url"])}" target="_blank" rel="noopener"><span class="lbl">{e(item.get("url_label", "Abstract"))}</span>{ICON_EXT}</a>')
     return ('<p class="links">' + "".join(links) + "</p>") if links else ""
@@ -215,6 +216,8 @@ def is_accent_role(role):
 
 def pub_html(item):
     bits = [item.get(k, "") for k in ("title", "authors", "journal", "meeting", "year", "venue", "role", "doi", "cite")]
+    if not item.get("role") and item.get("authors", "").startswith("Gohar N"):
+        bits.append("First author")
     data_text = e(" ".join(b for b in bits if b).lower())
     parts = [f'<li class="pub" data-text="{data_text}">', f'<h3 class="pub-title">{e(item["title"])}</h3>']
     if item.get("authors"):
@@ -237,6 +240,8 @@ def pub_html(item):
             meta.append(f'<span class="badge">{e(item["role"])}</span>')
         else:
             meta.append(f"<span>{e(item['role'])}</span>")
+    elif item.get("authors", "").startswith("Gohar N"):
+        meta.append('<span class="badge">First author</span>')
     if item.get("note"):
         meta.append(f"<span>{e(item['note'])}</span>")
     parts.append('<p class="meta">' + "".join(meta) + "</p>")
@@ -361,7 +366,7 @@ def contact_html():
 def footer_html():
     return (
         '<footer class="foot"><div class="wrap foot-inner">'
-        f'<p>© 2026 {e(C["name"])}</p><p><a href="#home">Home</a></p><p>Last updated {e(C["updated"])}</p>'
+        f'<p>© 2026 {e(C["name"])}</p><p>Last updated {e(C["updated"])}</p>'
         "</div></footer>"
     )
 
@@ -372,7 +377,7 @@ DARK_TOKENS = """
   --line:#243247; --line-soft:#1B2637; --line-strong:#5A6A85;
   --ink:#EAF0F8; --ink-2:#A6B3C7; --ink-3:#8A98B0;
   --accent:#7DAEF4; --accent-hover:#A3C6F9;
-  --focus:#7DAEF4; --nav-bg:rgba(11,17,25,.72);
+  --focus:#7DAEF4; --nav-bg:rgba(11,17,25,.92);
   --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
   --seg-on:#2A3A52; --seg-shadow:0 1px 2px rgba(0,0,0,.45);
   color-scheme:dark;
@@ -384,7 +389,7 @@ CSS = """
   --line:#D8E1EC; --line-soft:#E6ECF4; --line-strong:#8090A8;
   --ink:#0E1726; --ink-2:#4B5B72; --ink-3:#5C6B84;
   --accent:#1D5BBF; --accent-hover:#174A9D;
-  --focus:#1D5BBF; --nav-bg:rgba(245,248,252,.78);
+  --focus:#1D5BBF; --nav-bg:rgba(245,248,252,.94);
   --shadow:0 1px 2px rgba(14,23,38,.04), 0 8px 24px rgba(14,23,38,.06);
   --seg-on:#FFFFFF; --seg-shadow:0 1px 2px rgba(14,23,38,.08), 0 2px 6px rgba(14,23,38,.08);
   --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","Segoe UI",Arial,sans-serif;
@@ -396,8 +401,8 @@ CSS = """
 :root[data-mode="dark"]{ __DARK__ }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.0625rem;line-height:1.55;
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.0625rem;line-height:1.55;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern"}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-decoration:none}
@@ -410,12 +415,13 @@ ul,ol,dl{margin:0;padding:0;list-style:none}
 svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.fill{fill:currentColor;stroke:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1080px;margin:0 auto;padding-inline:clamp(16px,5vw,44px)}
-.skip{position:absolute;left:16px;top:-48px;background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:var(--r-s);z-index:20;box-shadow:var(--shadow)}
-.skip:focus{top:10px}
-main{min-height:60vh}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-inline:clamp(16px,5vw,44px)}
+.skip{position:absolute;left:16px;top:-48px;background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:var(--r-s);z-index:20}
+.skip:focus{top:10px;box-shadow:var(--shadow)}
+main{flex:1 0 auto}
 
 /* routing: with JS, only the current view is displayed */
+.view{scroll-margin-top:140px} /* pages open at the very top, not tucked under the sticky header */
 .js .view{display:none}
 .js[data-route="home"] #home,.js[data-route="profile"] #profile,.js[data-route="experience"] #experience,
 .js[data-route="publications"] #publications,.js[data-route="abstracts"] #abstracts,.js[data-route="news"] #news,
@@ -430,7 +436,7 @@ main{min-height:60vh}
 .js.visited .home .hero-text > *,.js.visited .home .portrait,.js.visited .home .tiles li{animation-duration:.3s;animation-delay:0s}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line-soft)}
+.nav{position:sticky;top:0;z-index:10;background:var(--nav-bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line-soft)}
 .nav-inner{display:flex;align-items:center;gap:20px;min-height:54px}
 .brand{font-family:var(--display);font-weight:600;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;margin-right:auto}
 .brand:hover{text-decoration:none;color:var(--ink)}
@@ -439,7 +445,7 @@ main{min-height:60vh}
 .nav ul::-webkit-scrollbar{display:none}
 .nav li a{position:relative;display:block;padding:6px 10px;border-radius:var(--r-s);font-size:.9375rem;color:var(--ink-2);white-space:nowrap;transition:background-color .2s,color .2s}
 .nav li a:hover{color:var(--ink);text-decoration:none;background:var(--tint)}
-.nav li a[aria-current="page"]{color:var(--ink);background:var(--tint)}
+.nav li a[aria-current="page"]{color:var(--ink)}
 .nav li a[aria-current="page"]::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:1px;background:var(--accent)}
 .theme{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);width:36px;height:36px;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;position:relative;flex:none;transition:border-color .2s,color .2s}
 .theme:hover{border-color:var(--accent);color:var(--accent)}
@@ -460,7 +466,7 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
 .social svg{font-size:1rem;color:var(--ink-2);transition:color .2s}
 .social:hover{text-decoration:none;color:var(--ink);border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow)}
 .social:hover svg{color:var(--accent)}
-.portrait{margin:0;width:184px}
+.portrait{margin:0;width:212px}
 .portrait img{width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,64px)}
 .tile{display:flex;flex-direction:column;gap:10px;height:100%;padding:20px 20px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);color:var(--ink);transition:border-color .2s,transform .25s var(--ease),box-shadow .25s var(--ease)}
@@ -474,15 +480,14 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
 
 /* pages */
 .page{padding-block:clamp(36px,5vw,56px) clamp(56px,8vw,96px)}
-.page-wrap{max-width:900px}
 .page-head{margin-bottom:clamp(28px,4vw,40px);padding-bottom:clamp(20px,3vw,28px);border-bottom:1px solid var(--line-soft)}
 .crumb{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;color:var(--ink-3);margin-bottom:18px}
 .crumb .arrow{transform:rotate(180deg);transition:transform .25s var(--ease)}
 .crumb:hover{color:var(--accent);text-decoration:none}
 .crumb:hover .arrow{transform:rotate(180deg) translateX(3px)}
 .page h1{font-size:clamp(1.875rem,3.4vw,2.375rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
-.lead{margin-top:12px;color:var(--ink-2);font-size:1rem;line-height:1.55;max-width:64ch}
-.prose{max-width:66ch;font-size:1.0625rem}
+.lead{margin-top:12px;color:var(--ink-2);font-size:1rem;line-height:1.55;max-width:46rem}
+.prose{max-width:46rem;font-size:1.0625rem}
 .sub,.panel-title{font-family:var(--text);font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:44px;text-wrap:initial}
 .sub.first{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -496,9 +501,9 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
 .role{color:var(--ink-2);margin-top:2px}
 .loc{color:var(--ink-3);font-size:.875rem;margin-top:2px}
 .dates{color:var(--ink-3);font-size:.9375rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.detail{margin-top:8px;color:var(--ink-2);font-size:.9375rem;max-width:66ch}
+.detail{margin-top:8px;color:var(--ink-2);font-size:.9375rem;max-width:46rem}
 .volunteer{margin-top:20px;padding-top:20px;border-top:1px solid var(--line-soft)}
-.bullets{margin-top:10px;display:grid;gap:6px;padding-left:1.15em;list-style:disc;color:var(--ink-2);font-size:.9375rem;max-width:70ch}
+.bullets{margin-top:10px;display:grid;gap:6px;padding-left:1.15em;list-style:disc;color:var(--ink-2);font-size:.9375rem;max-width:46rem}
 .bullets li::marker{color:var(--ink-3)}
 
 /* publication sets */
@@ -528,19 +533,18 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
 .show-titles .panel-title{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin-top:28px}
 .pub{padding-block:20px}
 .pubs .pub:not([hidden]) ~ .pub:not([hidden]){border-top:1px solid var(--line-soft)}
-.pub-title{font-size:1.0625rem;font-weight:600;line-height:1.4;letter-spacing:-.008em;text-wrap:pretty}
-.authors{margin-top:6px;color:var(--ink-2);font-size:.9375rem;line-height:1.5}
+.pub-title{max-width:50rem;font-size:1.0625rem;font-weight:600;line-height:1.4;letter-spacing:-.008em;text-wrap:pretty}
+.authors{max-width:50rem;margin-top:6px;color:var(--ink-2);font-size:.9375rem;line-height:1.5}
 .authors strong{color:var(--ink);font-weight:600}
 .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.9375rem;color:var(--ink-2);align-items:center}
 .meta > span:not(.badge):not(:first-child)::before{content:"·";margin-right:8px;color:var(--ink-3)}
 .meta .journal{color:var(--ink);font-weight:500}
 .badge{display:inline-flex;align-items:center;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:var(--r-s);background:var(--tint);color:var(--accent);letter-spacing:.01em;line-height:1.2}
-.links{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
-.links a{display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:4px 9px;font-variant-numeric:tabular-nums;transition:border-color .2s,color .2s,transform .2s var(--ease)}
-.links a .lbl{font-weight:600;color:var(--ink)}
-.links a .ext{color:var(--ink-3);font-size:.875em}
-.links a:hover{text-decoration:none;border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.links a:hover .lbl,.links a:hover .ext{color:var(--accent)}
+.links{margin-top:6px;display:flex;flex-wrap:wrap;gap:0 18px}
+.links a{display:inline-flex;align-items:center;gap:3px;padding-block:4px;font-size:.875rem;color:var(--accent)}
+.links a .lbl{font-weight:500}
+.links a .ext{font-size:.85em;opacity:.7;transition:transform .2s var(--ease)}
+.links a:hover .ext{transform:translate(1px,-1px)}
 
 /* news */
 .news{display:grid;gap:12px}
@@ -548,7 +552,7 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
 .news-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8125rem;color:var(--ink-3);align-items:center}
 .news-source{font-weight:600;color:var(--accent);letter-spacing:.01em}
 .news-meta > span + span::before{content:"·";margin-right:10px;color:var(--ink-3)}
-.news-title{margin-top:8px;font-size:1.125rem;font-weight:600;letter-spacing:-.012em;line-height:1.35;text-wrap:pretty}
+.news-title{margin-top:8px;font-size:1.125rem;font-weight:600;letter-spacing:-.012em;line-height:1.35;text-wrap:pretty;max-width:46rem}
 .news-title a{color:var(--ink)}
 .news-title a:hover{color:var(--accent);text-decoration:none}
 
@@ -580,7 +584,7 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
 @media (max-width: 1000px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav-inner{flex-wrap:wrap;gap:0 16px;padding-block:8px 6px}
-  .nav nav{flex-basis:100%;order:3}
+  .nav nav{flex-basis:calc(100% + 10px);order:3;margin-left:-10px}
   .nav ul{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 }
 @media (max-width: 720px){
@@ -609,6 +613,7 @@ h1 .cred{font-weight:400;color:var(--ink-3);letter-spacing:-.02em}
   .js .view{display:block!important}
   .panel[hidden],.pub[hidden]{display:block!important}
   .panel-title{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin-top:28px}
+  body{display:block}
   .page,.home{padding-block:24px}
   a{color:inherit}
 }
